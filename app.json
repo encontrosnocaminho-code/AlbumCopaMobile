@@ -7,8 +7,18 @@
     "scheme": "ultimate-sticker-arena",
     "userInterfaceStyle": "dark",
     "newArchEnabled": true,
+    "splash": {
+      "image": "./src/assets/splash-screen.png",
+      "resizeMode": "cover",
+      "backgroundColor": "#020602"
+    },
     "android": {
       "package": "com.ultimatestickerarena.app",
+      "splash": {
+        "image": "./src/assets/splash-screen.png",
+        "resizeMode": "cover",
+        "backgroundColor": "#020602"
+      },
       "adaptiveIcon": {
         "backgroundColor": "#101018"
       }
