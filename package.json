@@ -9,7 +9,10 @@
     "android": "expo run:android",
     "typecheck": "tsc --noEmit",
     "build:apk": "eas build -p android --profile preview-apk",
-    "build:apk:local": "eas build -p android --profile preview-apk --local"
+    "build:apk:local": "eas build -p android --profile preview-apk --local",
+    "apk:remote": "python scripts/build_apk.py remote",
+    "apk:remote:no-wait": "python scripts/build_apk.py remote --no-wait",
+    "apk:local": "python scripts/build_apk.py local"
   },
   "dependencies": {
     "@expo/vector-icons": "^15.0.3",

@@ -51,6 +51,30 @@ Build local, se o ambiente Android estiver configurado:
 npm run build:apk:local
 ```
 
+Build automatizado com Python, monitorando o EAS e baixando o APK em `builds/ultimate-sticker-arena.apk`:
+
+```bash
+npm run apk:remote
+```
+
+Para apenas iniciar o build remoto e pegar o id/pagina:
+
+```bash
+npm run apk:remote:no-wait
+```
+
+Para acompanhar um build ja iniciado:
+
+```bash
+python scripts/build_apk.py status ID_DO_BUILD --wait --download
+```
+
+Build local automatizado sem fila da Expo, quando Java 17, Android SDK e EAS local build estiverem configurados:
+
+```bash
+npm run apk:local
+```
+
 Se o EAS pedir vínculo do projeto, faça login e siga o prompt:
 
 ```bash
@@ -115,6 +139,9 @@ adb install -r caminho/do/app.apk
 - `npm run typecheck`: roda o TypeScript sem emitir arquivos.
 - `npm run build:apk`: gera APK via EAS com o perfil `preview-apk`.
 - `npm run build:apk:local`: tenta gerar APK localmente com o mesmo perfil.
+- `npm run apk:remote`: inicia, monitora e baixa o APK gerado pelo EAS.
+- `npm run apk:remote:no-wait`: inicia o build EAS e imprime o id/pagina.
+- `npm run apk:local`: tenta gerar o APK localmente via EAS local build.
 
 ## Fluxo do MVP
 
