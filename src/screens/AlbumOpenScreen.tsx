@@ -72,7 +72,6 @@ function AnimatedStickerPreview({ slot, onClose }: { slot: AlbumSlot; onClose: (
           </Animated.View>
         </Animated.View>
         <Text style={styles.previewTitle}>{slot.name}</Text>
-        <Text style={styles.previewHint}>3D SPIN · TOQUE FORA PARA FECHAR</Text>
         <Pressable onPress={onClose} style={styles.closePreview}>
           <Ionicons name="close" size={25} color="#ffffff" />
         </Pressable>
@@ -447,12 +446,6 @@ const styles = StyleSheet.create({
     color: '#ffffff',
     fontWeight: '900',
     fontSize: 22
-  },
-  previewHint: {
-    marginTop: 6,
-    color: gameColors.gold,
-    fontWeight: '900',
-    fontSize: 11
   },
   closePreview: {
     marginTop: 18,
