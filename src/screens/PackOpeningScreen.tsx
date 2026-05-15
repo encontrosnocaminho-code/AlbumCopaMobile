@@ -1,6 +1,5 @@
-import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Image, Pressable, SafeAreaView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import Animated, {
   interpolate,
@@ -29,15 +28,11 @@ type PackOpeningScreenProps = {
 
 function FeaturedSticker({
   card,
-  index,
-  total,
   onNext,
   onFlip,
   completed = false
 }: {
   card: StickerCardData;
-  index: number;
-  total: number;
   onNext: () => void;
   onFlip: () => void;
   completed?: boolean;
@@ -110,16 +105,6 @@ function FeaturedSticker({
           </Animated.View>
         </View>
       </Animated.View>
-
-      <View style={styles.revealHint}>
-        <Text style={styles.counterText}>
-          {index + 1} / {total}
-        </Text>
-        <View style={styles.tapHint}>
-          <Text style={styles.tapText}>{completed ? 'PACOTE COMPLETO' : revealed ? 'TOQUE PARA A PRÓXIMA' : 'TOQUE PARA REVELAR'}</Text>
-          {!completed ? <Ionicons name={revealed ? 'chevron-forward' : 'sync'} size={18} color={gameColors.gold} /> : null}
-        </View>
-      </View>
     </Pressable>
   );
 }
@@ -132,14 +117,6 @@ export function PackOpeningScreen({ onContinue, onAlbum }: PackOpeningScreenProp
   const packDrop = useSharedValue(0);
 
   const currentCard = mockCards[currentIndex];
-
-  const statusText = useMemo(() => {
-    if (state === 'idle') return 'Toque para abrir';
-    if (state === 'shaking') return 'Corte rápido!';
-    if (state === 'opening') return 'Preparando a revelação...';
-    if (state === 'completed') return 'Pacote completo';
-    return 'Figurinha revelada';
-  }, [state]);
 
   useEffect(() => {
     if (state === 'opening' || state === 'singleReveal' || state === 'completed') {
@@ -197,9 +174,6 @@ export function PackOpeningScreen({ onContinue, onAlbum }: PackOpeningScreenProp
       <ParticleField intensity={state === 'idle' ? 'medium' : 'high'} burst={state === 'opening'} />
       <Animated.View pointerEvents="none" style={[styles.flash, flashStyle]} />
       <SafeAreaView style={styles.safe}>
-        <Text style={styles.title}>Pacote Global Stars</Text>
-        <Text style={styles.status}>{statusText}</Text>
-
         <View style={styles.stage}>
           <Animated.View style={[styles.packLayer, packStyle]}>
             <Pack state={state === 'idle' ? 'idle' : state === 'shaking' ? 'shaking' : 'opening'} onPress={state === 'idle' ? openPack : undefined} />
@@ -209,8 +183,6 @@ export function PackOpeningScreen({ onContinue, onAlbum }: PackOpeningScreenProp
             <FeaturedSticker
               key={currentCard.id}
               card={currentCard}
-              index={currentIndex}
-              total={mockCards.length}
               onFlip={() => {
                 if (currentCard.rarity === 'legendary') {
                   haptics.success();
@@ -243,20 +215,6 @@ const styles = StyleSheet.create({
     flex: 1,
     paddingHorizontal: 18,
     paddingTop: 20
-  },
-  title: {
-    color: gameColors.text,
-    fontSize: 27,
-    fontWeight: '900',
-    textAlign: 'center',
-    letterSpacing: 0
-  },
-  status: {
-    marginTop: 8,
-    color: gameColors.gold,
-    fontSize: 16,
-    fontWeight: '900',
-    textAlign: 'center'
   },
   stage: {
     flex: 1,
@@ -315,32 +273,6 @@ const styles = StyleSheet.create({
     fontWeight: '900',
     fontSize: 11,
     textTransform: 'uppercase'
-  },
-  revealHint: {
-    marginTop: 14,
-    alignItems: 'center',
-    gap: 6
-  },
-  counterText: {
-    color: '#ffffff',
-    fontWeight: '900',
-    fontSize: 17
-  },
-  tapHint: {
-    borderRadius: 18,
-    paddingHorizontal: 14,
-    paddingVertical: 8,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-    backgroundColor: 'rgba(255,255,255,0.09)',
-    borderWidth: 1,
-    borderColor: 'rgba(255, 211, 106, 0.22)'
-  },
-  tapText: {
-    color: gameColors.gold,
-    fontWeight: '900',
-    fontSize: 11
   },
   completedActions: {
     position: 'absolute',
