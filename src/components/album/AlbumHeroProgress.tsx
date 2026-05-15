@@ -46,7 +46,7 @@ export function RewardPreviewCard({ compact = false }: { compact?: boolean }) {
 
 const styles = StyleSheet.create({
   panel: {
-    minHeight: 154,
+    width: '100%',
     aspectRatio: 1768 / 438,
     borderRadius: 14,
     borderWidth: 1,
@@ -59,27 +59,27 @@ const styles = StyleSheet.create({
   },
   progressOverlay: {
     position: 'absolute',
-    left: '33.5%',
+    left: '33.7%',
     top: '25%',
-    width: '32%',
+    width: '31%',
     alignItems: 'flex-start'
   },
   percent: {
     color: '#ffffff',
-    fontSize: 34,
+    fontSize: 18,
     fontWeight: '900',
-    lineHeight: 38,
+    lineHeight: 20,
     textShadowColor: 'rgba(0,0,0,0.75)',
     textShadowOffset: { width: 0, height: 2 },
     textShadowRadius: 8
   },
   track: {
     width: '100%',
-    height: 7,
+    height: 4,
     borderRadius: 8,
     backgroundColor: 'rgba(255,255,255,0.12)',
     overflow: 'hidden',
-    marginTop: 18
+    marginTop: 8
   },
   fill: {
     height: '100%',
@@ -87,9 +87,9 @@ const styles = StyleSheet.create({
     backgroundColor: '#19dc50'
   },
   count: {
-    marginTop: 11,
+    marginTop: 5,
     color: '#efe6da',
-    fontSize: 13,
+    fontSize: 7,
     fontWeight: '900',
     textAlign: 'center',
     alignSelf: 'center',

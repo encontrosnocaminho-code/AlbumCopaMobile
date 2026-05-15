@@ -108,7 +108,6 @@ export function AlbumOpenScreen({ onBack, onOpenPack, onRoadTo100, onInventory }
 
           <View style={styles.headerCopy}>
             <Text style={styles.title}>ÁLBUM</Text>
-            <Text style={styles.subtitle}>Complete seu álbum e ganhe recompensas incríveis!</Text>
           </View>
 
           <View style={styles.wallet}>
@@ -214,9 +213,9 @@ const styles = StyleSheet.create({
     flex: 1
   },
   header: {
-    minHeight: 92,
+    minHeight: 84,
     paddingHorizontal: 14,
-    paddingTop: 10,
+    paddingTop: 24,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12
@@ -238,15 +237,8 @@ const styles = StyleSheet.create({
   title: {
     color: '#ffffff',
     fontWeight: '900',
-    fontSize: 29,
+    fontSize: 24,
     letterSpacing: 0
-  },
-  subtitle: {
-    marginTop: 4,
-    color: '#efd9c7',
-    fontWeight: '700',
-    fontSize: 13,
-    textAlign: 'center'
   },
   wallet: {
     minWidth: 104,
