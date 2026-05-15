@@ -42,8 +42,8 @@ function FeaturedSticker({
   const flip = useSharedValue(0);
   const [revealed, setRevealed] = useState(false);
   const theme = rarityTheme[card.rarity];
-  const cardWidth = Math.min(width * 0.78, 330);
-  const cardHeight = Math.min(cardWidth * 1.42, height * 0.56);
+  const cardWidth = Math.min(width * 0.7, 300);
+  const cardHeight = Math.min(cardWidth * 1.42, height * 0.5);
 
   useEffect(() => {
     enter.value = 0;
@@ -229,12 +229,14 @@ const styles = StyleSheet.create({
   },
   featuredWrap: {
     position: 'absolute',
-    top: 28,
+    top: '50%',
     left: 0,
     right: 0,
     alignItems: 'center',
+    justifyContent: 'center',
     zIndex: 10,
-    elevation: 20
+    elevation: 20,
+    transform: [{ translateY: -250 }]
   },
   featuredCardShadow: {
     shadowOpacity: 0.94,
