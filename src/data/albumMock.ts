@@ -65,7 +65,7 @@ export const albumSlots: AlbumSlot[] = [
   { id: 'slot-01', number: 1, status: 'owned', name: 'Rafa Storm', rarity: 'legendary', image: stickerImages[3] },
   { id: 'slot-02', number: 2, status: 'owned', name: 'Leo Vector', rarity: 'rare', image: stickerImages[0] },
   { id: 'slot-03', number: 3, status: 'owned', name: 'Marco Blaze', rarity: 'epic', image: stickerImages[1] },
-  { id: 'slot-04', number: 4, status: 'owned', name: 'Nico Thunder', rarity: 'rare', image: stickerImages[2] },
+  { id: 'slot-04', number: 4, status: 'owned', name: 'Argentina 34', rarity: 'epic', image: stickerImages[2] },
   { id: 'slot-05', number: 5, status: 'owned', name: 'Kai Nova', rarity: 'rare', image: stickerImages[4] },
   { id: 'slot-06', number: 6, status: 'owned', name: 'Ari Flux', rarity: 'legendary', image: stickerImages[3] },
   { id: 'slot-07', number: 7, status: 'owned', name: 'Davi Pulse', rarity: 'epic', image: stickerImages[0] },
