@@ -223,11 +223,9 @@ const styles = StyleSheet.create({
   },
   packLayer: {
     position: 'absolute',
-    top: '50%',
     alignItems: 'center',
     justifyContent: 'center',
-    zIndex: 2,
-    transform: [{ translateY: -180 }]
+    zIndex: 2
   },
   featuredWrap: {
     position: 'absolute',

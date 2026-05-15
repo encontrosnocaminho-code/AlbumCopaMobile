@@ -196,25 +196,23 @@ export function Pack({ state, onPress }: PackProps) {
 
 const styles = StyleSheet.create({
   wrap: {
-    width: 260,
-    height: 360,
+    width: 232,
+    height: 390,
     alignSelf: 'center',
     alignItems: 'center',
-    justifyContent: 'flex-end'
+    justifyContent: 'center'
   },
   pressable: {
     width: '100%',
     height: '100%',
     alignItems: 'center',
-    justifyContent: 'flex-end',
-    paddingBottom: 22
+    justifyContent: 'center'
   },
   glow: {
     position: 'absolute',
-    bottom: 34,
-    width: 250,
-    height: 250,
-    borderRadius: 125,
+    width: 238,
+    height: 238,
+    borderRadius: 119,
     backgroundColor: 'rgba(255, 211, 106, 0.20)',
     shadowColor: gameColors.gold,
     shadowOpacity: 0.9,
@@ -222,14 +220,14 @@ const styles = StyleSheet.create({
     elevation: 12
   },
   packShell: {
-    width: 188,
-    height: 260,
+    width: 172,
+    height: 300,
     alignItems: 'center',
     justifyContent: 'flex-end'
   },
   packBody: {
-    width: 188,
-    height: 224,
+    width: 172,
+    height: 256,
     borderBottomLeftRadius: 18,
     borderBottomRightRadius: 18,
     borderTopLeftRadius: 6,
@@ -239,15 +237,15 @@ const styles = StyleSheet.create({
     borderColor: '#fff0b8',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingTop: 28,
+    paddingTop: 40,
     paddingBottom: 18,
     overflow: 'hidden'
   },
   topFlap: {
     position: 'absolute',
     top: 0,
-    width: 188,
-    height: 58,
+    width: 172,
+    height: 62,
     zIndex: 8
   },
   flapGradient: {
@@ -261,8 +259,8 @@ const styles = StyleSheet.create({
   },
   tearGlow: {
     position: 'absolute',
-    top: 54,
-    width: 178,
+    top: 58,
+    width: 162,
     height: 7,
     borderRadius: 8,
     backgroundColor: 'rgba(255, 248, 210, 0.90)',
@@ -273,7 +271,7 @@ const styles = StyleSheet.create({
   },
   slash: {
     position: 'absolute',
-    bottom: 220,
+    top: 118,
     width: 220,
     height: 8,
     borderRadius: 8,
@@ -285,7 +283,7 @@ const styles = StyleSheet.create({
   },
   impactFlash: {
     position: 'absolute',
-    bottom: 196,
+    top: 98,
     width: 218,
     height: 98,
     borderRadius: 70,
@@ -297,7 +295,7 @@ const styles = StyleSheet.create({
   },
   slashSpark: {
     position: 'absolute',
-    bottom: 232,
+    top: 112,
     width: 6,
     height: 6,
     borderRadius: 3,
@@ -361,7 +359,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(0,0,0,0.16)'
   },
   kicker: {
-    marginTop: 10,
+    marginTop: 2,
     color: '#2a1805',
     fontWeight: '900',
     fontSize: 13,
@@ -370,7 +368,7 @@ const styles = StyleSheet.create({
   title: {
     color: '#fff8d0',
     fontWeight: '900',
-    fontSize: 42,
+    fontSize: 39,
     textShadowColor: 'rgba(0,0,0,0.42)',
     textShadowRadius: 8,
     letterSpacing: 0
@@ -385,9 +383,9 @@ const styles = StyleSheet.create({
     top: -64
   },
   emblem: {
-    width: 72,
-    height: 72,
-    borderRadius: 36,
+    width: 68,
+    height: 68,
+    borderRadius: 34,
     backgroundColor: 'rgba(20, 16, 29, 0.82)',
     alignItems: 'center',
     justifyContent: 'center',
@@ -401,7 +399,7 @@ const styles = StyleSheet.create({
     letterSpacing: 0
   },
   footer: {
-    marginBottom: 24,
+    marginBottom: 28,
     color: '#fff7d6',
     fontWeight: '900',
     fontSize: 14,
