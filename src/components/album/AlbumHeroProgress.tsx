@@ -1,10 +1,12 @@
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
-import { StyleSheet, Text, View } from 'react-native';
+import { ImageBackground, StyleSheet, Text, View } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withDelay, withTiming } from 'react-native-reanimated';
 import { useEffect } from 'react';
 import { albumProgress } from '@/data/albumMock';
 import { gameColors } from '@/theme/rarityTheme';
+
+const headerMain = require('@/assets/header_main.png');
 
 export function AlbumHeroProgress() {
   const progress = useSharedValue(0);
@@ -18,19 +20,8 @@ export function AlbumHeroProgress() {
   }));
 
   return (
-    <View style={styles.panel}>
-      <LinearGradient colors={['rgba(2, 34, 27, 0.96)', 'rgba(4, 10, 18, 0.96)']} style={styles.cover}>
-        <View style={styles.coverSpine} />
-        <Text style={styles.coverKicker}>ULTIMATE</Text>
-        <Text style={styles.coverTitle}>STICKER{"\n"}ARENA</Text>
-        <View style={styles.coverOrb}>
-          <Ionicons name="trophy" size={42} color={gameColors.gold} />
-        </View>
-        <Text style={styles.coverFooter}>GLOBAL STARS</Text>
-      </LinearGradient>
-
-      <View style={styles.progressBlock}>
-        <Text style={styles.sectionLabel}>PROGRESSO GERAL</Text>
+    <ImageBackground source={headerMain} resizeMode="cover" imageStyle={styles.headerImage} style={styles.panel}>
+      <View style={styles.progressOverlay}>
         <Text style={styles.percent}>{albumProgress.percent}%</Text>
         <View style={styles.track}>
           <Animated.View style={[styles.fill, progressStyle]} />
@@ -39,20 +30,7 @@ export function AlbumHeroProgress() {
           {albumProgress.collected} / {albumProgress.total} FIGURINHAS
         </Text>
       </View>
-
-      <View style={styles.divider} />
-
-      <View style={styles.rewardBlock}>
-        <Text style={styles.sectionLabel}>RECOMPENSA AO COMPLETAR</Text>
-        <View style={styles.rewardContent}>
-          <RewardPreviewCard compact />
-          <View style={styles.rewardTextBlock}>
-            <Text style={styles.rewardTitle}>{albumProgress.rewardName}</Text>
-            <Text style={styles.rewardSubtitle}>{albumProgress.rewardSubtitle}</Text>
-          </View>
-        </View>
-      </View>
-    </View>
+    </ImageBackground>
   );
 }
 
@@ -68,83 +46,40 @@ export function RewardPreviewCard({ compact = false }: { compact?: boolean }) {
 
 const styles = StyleSheet.create({
   panel: {
-    minHeight: 162,
+    minHeight: 154,
+    aspectRatio: 1768 / 438,
     borderRadius: 14,
     borderWidth: 1,
-    borderColor: 'rgba(0, 255, 117, 0.18)',
+    borderColor: 'rgba(0, 255, 117, 0.22)',
     backgroundColor: 'rgba(4, 18, 24, 0.82)',
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    gap: 14,
-    padding: 12,
     overflow: 'hidden'
   },
-  cover: {
-    width: 116,
-    height: 132,
-    borderRadius: 7,
-    padding: 12,
-    borderWidth: 1,
-    borderColor: 'rgba(0, 255, 117, 0.42)',
-    justifyContent: 'space-between',
-    transform: [{ rotate: '-2deg' }]
+  headerImage: {
+    borderRadius: 14
   },
-  coverSpine: {
+  progressOverlay: {
     position: 'absolute',
-    left: 4,
-    top: 0,
-    bottom: 0,
-    width: 5,
-    backgroundColor: 'rgba(255,255,255,0.18)'
-  },
-  coverKicker: {
-    color: '#ffffff',
-    fontWeight: '900',
-    fontSize: 12
-  },
-  coverTitle: {
-    color: '#26f56e',
-    fontWeight: '900',
-    fontSize: 18,
-    lineHeight: 18
-  },
-  coverOrb: {
-    position: 'absolute',
-    right: 9,
-    top: 36,
-    width: 54,
-    height: 54,
-    borderRadius: 27,
-    backgroundColor: 'rgba(255, 211, 106, 0.13)',
-    alignItems: 'center',
-    justifyContent: 'center'
-  },
-  coverFooter: {
-    color: '#fff4cf',
-    fontSize: 9,
-    fontWeight: '900'
-  },
-  progressBlock: {
-    flex: 1.1,
-    minWidth: 116
-  },
-  sectionLabel: {
-    color: '#d8bda6',
-    fontWeight: '900',
-    fontSize: 11
+    left: '33.5%',
+    top: '25%',
+    width: '32%',
+    alignItems: 'flex-start'
   },
   percent: {
     color: '#ffffff',
-    fontSize: 46,
+    fontSize: 34,
     fontWeight: '900',
-    lineHeight: 54
+    lineHeight: 38,
+    textShadowColor: 'rgba(0,0,0,0.75)',
+    textShadowOffset: { width: 0, height: 2 },
+    textShadowRadius: 8
   },
   track: {
-    height: 8,
+    width: '100%',
+    height: 7,
     borderRadius: 8,
     backgroundColor: 'rgba(255,255,255,0.12)',
-    overflow: 'hidden'
+    overflow: 'hidden',
+    marginTop: 18
   },
   fill: {
     height: '100%',
@@ -152,25 +87,15 @@ const styles = StyleSheet.create({
     backgroundColor: '#19dc50'
   },
   count: {
-    marginTop: 10,
+    marginTop: 11,
     color: '#efe6da',
-    fontSize: 14,
-    fontWeight: '700'
-  },
-  divider: {
-    width: 1,
-    height: 120,
-    backgroundColor: 'rgba(0, 255, 117, 0.42)'
-  },
-  rewardBlock: {
-    flex: 1,
-    minWidth: 145,
-    gap: 10
-  },
-  rewardContent: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10
+    fontSize: 13,
+    fontWeight: '900',
+    textAlign: 'center',
+    alignSelf: 'center',
+    textShadowColor: 'rgba(0,0,0,0.75)',
+    textShadowOffset: { width: 0, height: 1 },
+    textShadowRadius: 6
   },
   rewardCard: {
     width: 92,
