@@ -1,0 +1,17 @@
+node_modules/
+.expo/
+.expo-home/
+.dotslash-cache/
+.npm-cache/
+.localappdata/
+.expo-server.log
+.expo-server.err
+dist/
+build/
+builds/
+*.apk
+*.aab
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.DS_Store

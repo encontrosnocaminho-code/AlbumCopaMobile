@@ -1,0 +1,17 @@
+{
+  "expo": {
+    "name": "Ultimate Sticker Arena",
+    "slug": "ultimate-sticker-arena",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "scheme": "ultimate-sticker-arena",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "android": {
+      "package": "com.ultimatestickerarena.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#101018"
+      }
+    }
+  }
+}
