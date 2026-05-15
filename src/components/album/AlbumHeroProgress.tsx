@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
-import { ImageBackground, StyleSheet, Text, View } from 'react-native';
+import { ImageBackground, Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withDelay, withTiming } from 'react-native-reanimated';
 import { useEffect } from 'react';
 import { albumProgress } from '@/data/albumMock';
@@ -8,7 +8,11 @@ import { gameColors } from '@/theme/rarityTheme';
 
 const headerMain = require('@/assets/header_main.png');
 
-export function AlbumHeroProgress() {
+type AlbumHeroProgressProps = {
+  onPress?: () => void;
+};
+
+export function AlbumHeroProgress({ onPress }: AlbumHeroProgressProps) {
   const progress = useSharedValue(0);
 
   useEffect(() => {
@@ -20,17 +24,19 @@ export function AlbumHeroProgress() {
   }));
 
   return (
-    <ImageBackground source={headerMain} resizeMode="cover" imageStyle={styles.headerImage} style={styles.panel}>
-      <View style={styles.progressOverlay}>
-        <Text style={styles.percent}>{albumProgress.percent}%</Text>
-        <View style={styles.track}>
-          <Animated.View style={[styles.fill, progressStyle]} />
+    <Pressable onPress={onPress} style={({ pressed }) => [styles.pressable, pressed && styles.pressed]}>
+      <ImageBackground source={headerMain} resizeMode="cover" imageStyle={styles.headerImage} style={styles.panel}>
+        <View style={styles.progressOverlay}>
+          <Text style={styles.percent}>{albumProgress.percent}%</Text>
+          <View style={styles.track}>
+            <Animated.View style={[styles.fill, progressStyle]} />
+          </View>
+          <Text style={styles.count}>
+            {albumProgress.collected} / {albumProgress.total} FIGURINHAS
+          </Text>
         </View>
-        <Text style={styles.count}>
-          {albumProgress.collected} / {albumProgress.total} FIGURINHAS
-        </Text>
-      </View>
-    </ImageBackground>
+      </ImageBackground>
+    </Pressable>
   );
 }
 
@@ -45,6 +51,13 @@ export function RewardPreviewCard({ compact = false }: { compact?: boolean }) {
 }
 
 const styles = StyleSheet.create({
+  pressable: {
+    width: '100%'
+  },
+  pressed: {
+    transform: [{ scale: 0.985 }],
+    opacity: 0.92
+  },
   panel: {
     width: '100%',
     aspectRatio: 1768 / 438,

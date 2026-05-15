@@ -121,20 +121,7 @@ export function AlbumOpenScreen({ onBack, onOpenPack, onRoadTo100, onInventory }
         </View>
 
         <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
-          <AlbumHeroProgress />
-
-          <Pressable onPress={onRoadTo100} style={styles.roadCard}>
-            <LinearGradient colors={['rgba(25, 220, 80, 0.18)', 'rgba(3, 18, 24, 0.96)']} style={styles.roadCardGradient}>
-              <View style={styles.roadIcon}>
-                <Ionicons name="analytics" size={24} color="#19dc50" />
-              </View>
-              <View style={styles.roadCopy}>
-                <Text style={styles.roadTitle}>ROAD TO 100%</Text>
-                <Text style={styles.roadText}>Veja categorias, continentes e recompensas da reta final.</Text>
-              </View>
-              <Ionicons name="chevron-forward" size={24} color="#19dc50" />
-            </LinearGradient>
-          </Pressable>
+          <AlbumHeroProgress onPress={onRoadTo100} />
 
           <View style={styles.tabs}>
             <View style={[styles.tab, styles.activeTab]}>
@@ -285,43 +272,6 @@ const styles = StyleSheet.create({
     borderBottomColor: 'rgba(255,255,255,0.10)',
     backgroundColor: 'rgba(3, 15, 23, 0.72)',
     flexDirection: 'row'
-  },
-  roadCard: {
-    borderRadius: 14
-  },
-  roadCardGradient: {
-    minHeight: 76,
-    borderRadius: 14,
-    borderWidth: 1,
-    borderColor: 'rgba(25, 220, 80, 0.22)',
-    padding: 12,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12
-  },
-  roadIcon: {
-    width: 46,
-    height: 46,
-    borderRadius: 16,
-    backgroundColor: 'rgba(25, 220, 80, 0.12)',
-    borderWidth: 1,
-    borderColor: 'rgba(25, 220, 80, 0.36)',
-    alignItems: 'center',
-    justifyContent: 'center'
-  },
-  roadCopy: {
-    flex: 1
-  },
-  roadTitle: {
-    color: '#ffffff',
-    fontWeight: '900',
-    fontSize: 15
-  },
-  roadText: {
-    color: '#d8d1cf',
-    fontWeight: '700',
-    fontSize: 12,
-    marginTop: 3
   },
   tab: {
     flex: 1,
