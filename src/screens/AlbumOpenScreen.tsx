@@ -428,8 +428,6 @@ const styles = StyleSheet.create({
     height: 355,
     borderRadius: 18,
     overflow: 'hidden',
-    borderWidth: 2,
-    borderColor: gameColors.gold,
     backgroundColor: '#08080f'
   },
   previewFace: {

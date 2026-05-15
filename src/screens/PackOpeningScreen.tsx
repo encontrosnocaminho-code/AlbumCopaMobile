@@ -91,7 +91,7 @@ function FeaturedSticker({
   return (
     <Pressable disabled={completed} onPress={handlePress} style={styles.featuredWrap}>
       <Animated.View style={[styles.featuredCardShadow, cardStyle, { shadowColor: theme.primary }]}>
-        <View style={[styles.featuredCard, { width: cardWidth, height: cardHeight, borderColor: theme.primary }]}>
+        <View style={[styles.featuredCard, { width: cardWidth, height: cardHeight }]}>
           <Animated.View style={[styles.cardFace, styles.cardBackFace, backStyle]}>
             <Image source={cardBack} resizeMode="cover" style={styles.featuredImage} />
           </Animated.View>
@@ -287,7 +287,6 @@ const styles = StyleSheet.create({
   },
   featuredCard: {
     borderRadius: 22,
-    borderWidth: 3,
     overflow: 'hidden',
     backgroundColor: '#08080f'
   },
