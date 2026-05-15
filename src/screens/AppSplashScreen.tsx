@@ -1,8 +1,9 @@
 import { ImageBackground, StyleSheet, Text, View } from 'react-native';
-import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
+import Animated, { interpolate, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { useEffect } from 'react';
 
 const splashImage = require('@/assets/splash-screen.png');
+const splashGrayImage = require('@/assets/splash-screen-gray.png');
 
 type AppSplashScreenProps = {
   onFinish: () => void;
@@ -21,8 +22,13 @@ export function AppSplashScreen({ onFinish }: AppSplashScreenProps) {
     width: `${progress.value * 100}%`
   }));
 
+  const colorStyle = useAnimatedStyle(() => ({
+    opacity: interpolate(progress.value, [0, 0.2, 1], [0, 0.08, 1])
+  }));
+
   return (
-    <ImageBackground source={splashImage} resizeMode="cover" style={styles.screen}>
+    <ImageBackground source={splashGrayImage} resizeMode="cover" style={styles.screen}>
+      <Animated.Image source={splashImage} resizeMode="cover" style={[styles.colorLayer, colorStyle]} />
       <View style={styles.loadingWrap}>
         <View style={styles.track}>
           <Animated.View style={[styles.fill, progressStyle]} />
@@ -38,6 +44,11 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#020602',
     justifyContent: 'flex-end'
+  },
+  colorLayer: {
+    ...StyleSheet.absoluteFillObject,
+    width: '100%',
+    height: '100%'
   },
   loadingWrap: {
     paddingHorizontal: 76,
