@@ -18,6 +18,8 @@ import { useHaptics } from '@/hooks/useHaptics';
 import { gameColors, rarityTheme } from '@/theme/rarityTheme';
 import { delay } from '@/utils/animation';
 
+const cardBack = require('@/assets/card_back.png');
+
 type OpeningState = 'idle' | 'shaking' | 'opening' | 'singleReveal' | 'completed';
 
 type PackOpeningScreenProps = {
@@ -30,27 +32,33 @@ function FeaturedSticker({
   index,
   total,
   onNext,
+  onFlip,
   completed = false
 }: {
   card: StickerCardData;
   index: number;
   total: number;
   onNext: () => void;
+  onFlip: () => void;
   completed?: boolean;
 }) {
   const { width, height } = useWindowDimensions();
   const enter = useSharedValue(0);
+  const flip = useSharedValue(0);
+  const [revealed, setRevealed] = useState(false);
   const theme = rarityTheme[card.rarity];
   const cardWidth = Math.min(width * 0.78, 330);
   const cardHeight = Math.min(cardWidth * 1.42, height * 0.56);
 
   useEffect(() => {
     enter.value = 0;
+    flip.value = 0;
+    setRevealed(false);
     enter.value = withSequence(
       withTiming(1.08, { duration: 340 }),
       withSpring(1, { damping: 12, stiffness: 130 })
     );
-  }, [card.id, enter]);
+  }, [card.id, enter, flip]);
 
   const cardStyle = useAnimatedStyle(() => ({
     opacity: interpolate(enter.value, [0, 0.25, 1], [0, 1, 1]),
@@ -61,20 +69,45 @@ function FeaturedSticker({
     ]
   }));
 
+  const backStyle = useAnimatedStyle(() => ({
+    transform: [{ perspective: 1000 }, { rotateY: `${interpolate(flip.value, [0, 1], [0, 180])}deg` }]
+  }));
+
+  const frontStyle = useAnimatedStyle(() => ({
+    transform: [{ perspective: 1000 }, { rotateY: `${interpolate(flip.value, [0, 1], [180, 360])}deg` }]
+  }));
+
+  const handlePress = () => {
+    if (completed) return;
+    if (!revealed) {
+      setRevealed(true);
+      onFlip();
+      flip.value = withTiming(1, { duration: 620 });
+      return;
+    }
+    onNext();
+  };
+
   return (
-    <Pressable disabled={completed} onPress={onNext} style={styles.featuredWrap}>
+    <Pressable disabled={completed} onPress={handlePress} style={styles.featuredWrap}>
       <Animated.View style={[styles.featuredCardShadow, cardStyle, { shadowColor: theme.primary }]}>
         <View style={[styles.featuredCard, { width: cardWidth, height: cardHeight, borderColor: theme.primary }]}>
-          <Image source={card.image} resizeMode="cover" style={styles.featuredImage} />
-          <LinearGradient
-            colors={['rgba(255,255,255,0.24)', 'rgba(255,255,255,0)', 'rgba(0,0,0,0.34)']}
-            start={{ x: 0, y: 0 }}
-            end={{ x: 1, y: 1 }}
-            style={StyleSheet.absoluteFill}
-          />
-          <View style={[styles.rarityPill, { borderColor: theme.primary, backgroundColor: theme.glow }]}>
-            <Text style={[styles.rarityText, { color: theme.text }]}>{card.rarityLabel}</Text>
-          </View>
+          <Animated.View style={[styles.cardFace, styles.cardBackFace, backStyle]}>
+            <Image source={cardBack} resizeMode="cover" style={styles.featuredImage} />
+          </Animated.View>
+
+          <Animated.View style={[styles.cardFace, frontStyle]}>
+            <Image source={card.image} resizeMode="cover" style={styles.featuredImage} />
+            <LinearGradient
+              colors={['rgba(255,255,255,0.24)', 'rgba(255,255,255,0)', 'rgba(0,0,0,0.34)']}
+              start={{ x: 0, y: 0 }}
+              end={{ x: 1, y: 1 }}
+              style={StyleSheet.absoluteFill}
+            />
+            <View style={[styles.rarityPill, { borderColor: theme.primary, backgroundColor: theme.glow }]}>
+              <Text style={[styles.rarityText, { color: theme.text }]}>{card.rarityLabel}</Text>
+            </View>
+          </Animated.View>
         </View>
       </Animated.View>
 
@@ -83,8 +116,8 @@ function FeaturedSticker({
           {index + 1} / {total}
         </Text>
         <View style={styles.tapHint}>
-          <Text style={styles.tapText}>{completed ? 'PACOTE COMPLETO' : 'TOQUE PARA A PRÓXIMA'}</Text>
-          {!completed ? <Ionicons name="chevron-forward" size={18} color={gameColors.gold} /> : null}
+          <Text style={styles.tapText}>{completed ? 'PACOTE COMPLETO' : revealed ? 'TOQUE PARA A PRÓXIMA' : 'TOQUE PARA REVELAR'}</Text>
+          {!completed ? <Ionicons name={revealed ? 'chevron-forward' : 'sync'} size={18} color={gameColors.gold} /> : null}
         </View>
       </View>
     </Pressable>
@@ -178,6 +211,13 @@ export function PackOpeningScreen({ onContinue, onAlbum }: PackOpeningScreenProp
               card={currentCard}
               index={currentIndex}
               total={mockCards.length}
+              onFlip={() => {
+                if (currentCard.rarity === 'legendary') {
+                  haptics.success();
+                } else {
+                  haptics.medium();
+                }
+              }}
               onNext={showNextCard}
               completed={state === 'completed'}
             />
@@ -250,6 +290,14 @@ const styles = StyleSheet.create({
     borderWidth: 3,
     overflow: 'hidden',
     backgroundColor: '#08080f'
+  },
+  cardFace: {
+    ...StyleSheet.absoluteFillObject,
+    backfaceVisibility: 'hidden',
+    overflow: 'hidden'
+  },
+  cardBackFace: {
+    zIndex: 2
   },
   featuredImage: {
     width: '100%',

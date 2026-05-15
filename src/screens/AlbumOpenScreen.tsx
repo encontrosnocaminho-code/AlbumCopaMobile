@@ -19,6 +19,8 @@ import {
 } from '@/data/albumMock';
 import { gameColors } from '@/theme/rarityTheme';
 
+const cardBack = require('@/assets/card_back.png');
+
 type AlbumOpenScreenProps = {
   onBack: () => void;
   onOpenPack: () => void;
@@ -43,11 +45,17 @@ function AnimatedStickerPreview({ slot, onClose }: { slot: AlbumSlot; onClose: (
   const cardStyle = useAnimatedStyle(() => ({
     opacity: interpolate(spin.value, [0, 0.08, 1], [0, 1, 1]),
     transform: [
-      { perspective: 1000 },
-      { rotateY: `${interpolate(spin.value, [0, 1], [0, 1080])}deg` },
       { scale: interpolate(spin.value, [0, 0.82, 1], [0.18, 1.08, 1]) },
       { translateY: interpolate(spin.value, [0, 1], [80, 0]) }
     ]
+  }));
+
+  const backStyle = useAnimatedStyle(() => ({
+    transform: [{ perspective: 1000 }, { rotateY: `${interpolate(spin.value, [0, 1], [0, 1260])}deg` }]
+  }));
+
+  const frontStyle = useAnimatedStyle(() => ({
+    transform: [{ perspective: 1000 }, { rotateY: `${interpolate(spin.value, [0, 1], [180, 1440])}deg` }]
   }));
 
   return (
@@ -55,8 +63,13 @@ function AnimatedStickerPreview({ slot, onClose }: { slot: AlbumSlot; onClose: (
       <View style={styles.previewOverlay}>
         <Pressable style={StyleSheet.absoluteFill} onPress={onClose} />
         <Animated.View style={[styles.previewCard, cardStyle, { width: previewWidth, height: previewHeight }]}>
-          {slot.image ? <Image source={slot.image} resizeMode="cover" style={styles.previewImage} /> : null}
-          <LinearGradient colors={['rgba(255,255,255,0.30)', 'rgba(255,255,255,0)', 'rgba(0,0,0,0.20)']} style={StyleSheet.absoluteFill} />
+          <Animated.View style={[styles.previewFace, styles.previewBackFace, backStyle]}>
+            <Image source={cardBack} resizeMode="cover" style={styles.previewImage} />
+          </Animated.View>
+          <Animated.View style={[styles.previewFace, frontStyle]}>
+            {slot.image ? <Image source={slot.image} resizeMode="cover" style={styles.previewImage} /> : null}
+            <LinearGradient colors={['rgba(255,255,255,0.30)', 'rgba(255,255,255,0)', 'rgba(0,0,0,0.20)']} style={StyleSheet.absoluteFill} />
+          </Animated.View>
         </Animated.View>
         <Text style={styles.previewTitle}>{slot.name}</Text>
         <Text style={styles.previewHint}>3D SPIN · TOQUE FORA PARA FECHAR</Text>
@@ -418,6 +431,14 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     borderColor: gameColors.gold,
     backgroundColor: '#08080f'
+  },
+  previewFace: {
+    ...StyleSheet.absoluteFillObject,
+    backfaceVisibility: 'hidden',
+    overflow: 'hidden'
+  },
+  previewBackFace: {
+    zIndex: 2
   },
   previewImage: {
     width: '100%',

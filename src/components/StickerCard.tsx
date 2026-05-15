@@ -1,6 +1,6 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { useEffect } from 'react';
-import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Image, Pressable, StyleSheet, View } from 'react-native';
 import Animated, {
   interpolate,
   useAnimatedStyle,
@@ -11,6 +11,8 @@ import Animated, {
 } from 'react-native-reanimated';
 import { StickerCardData } from '@/data/mockCards';
 import { rarityTheme } from '@/theme/rarityTheme';
+
+const cardBack = require('@/assets/card_back.png');
 
 type StickerCardProps = {
   card: StickerCardData;
@@ -55,11 +57,7 @@ export function StickerCard({ card, index = 0, revealed, disabled, compact = fal
     <Animated.View style={[styles.wrapper, compact && styles.compactWrapper, containerStyle]}>
       <Pressable disabled={disabled || revealed || compact} onPress={() => onReveal?.(card)} style={styles.pressable}>
         <Animated.View style={[styles.face, styles.backFace, backStyle]}>
-          <LinearGradient colors={['#1a1425', '#322042', '#080810']} style={styles.fullFace}>
-            <View style={styles.backGlow} />
-            <Text style={styles.backTitle}>USA</Text>
-            <Text style={styles.backText}>STICKER</Text>
-          </LinearGradient>
+          <Image source={cardBack} resizeMode="cover" style={styles.backImage} />
         </Animated.View>
 
         <Animated.View style={[styles.face, frontStyle]}>
@@ -110,11 +108,6 @@ const styles = StyleSheet.create({
   backFace: {
     zIndex: 2
   },
-  fullFace: {
-    flex: 1,
-    padding: 10,
-    alignItems: 'center'
-  },
   artFace: {
     flex: 1,
     overflow: 'hidden',
@@ -129,26 +122,8 @@ const styles = StyleSheet.create({
     width: '100%',
     height: '100%'
   },
-  backGlow: {
-    width: 88,
-    height: 88,
-    borderRadius: 44,
-    backgroundColor: 'rgba(255, 211, 106, 0.18)',
-    position: 'absolute',
-    top: 46
-  },
-  backTitle: {
-    marginTop: 48,
-    color: '#ffd36a',
-    fontWeight: '900',
-    fontSize: 34,
-    letterSpacing: 0
-  },
-  backText: {
-    marginTop: 6,
-    color: 'rgba(255,255,255,0.68)',
-    fontWeight: '900',
-    fontSize: 13,
-    letterSpacing: 0
+  backImage: {
+    width: '100%',
+    height: '100%'
   }
 });
