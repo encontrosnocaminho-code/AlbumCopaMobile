@@ -26,6 +26,7 @@ type AlbumOpenScreenProps = {
   onOpenPack: () => void;
   onRoadTo100: () => void;
   onInventory: () => void;
+  onSignOut?: () => void;
 };
 
 function AnimatedStickerPreview({ slot, onClose }: { slot: AlbumSlot; onClose: () => void }) {
@@ -80,7 +81,7 @@ function AnimatedStickerPreview({ slot, onClose }: { slot: AlbumSlot; onClose: (
   );
 }
 
-export function AlbumOpenScreen({ onBack, onOpenPack, onRoadTo100, onInventory }: AlbumOpenScreenProps) {
+export function AlbumOpenScreen({ onBack, onOpenPack, onRoadTo100, onInventory, onSignOut }: AlbumOpenScreenProps) {
   const [activeCollectionId, setActiveCollectionId] = useState(albumCollections[0].id);
   const [selectedSlot, setSelectedSlot] = useState<AlbumSlot | null>(null);
   const [previewSlot, setPreviewSlot] = useState<AlbumSlot | null>(null);
@@ -130,6 +131,12 @@ export function AlbumOpenScreen({ onBack, onOpenPack, onRoadTo100, onInventory }
             <View style={styles.walletDivider} />
             <Ionicons name="add" size={27} color="#19dc50" />
           </View>
+
+          {onSignOut ? (
+            <Pressable onPress={onSignOut} style={styles.signOutButton}>
+              <Ionicons name="log-out-outline" size={22} color="#d8d1cf" />
+            </Pressable>
+          ) : null}
         </View>
 
         <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
@@ -251,6 +258,16 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: 8,
     gap: 6
+  },
+  signOutButton: {
+    width: 38,
+    height: 38,
+    borderRadius: 19,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: 'rgba(255,255,255,0.08)',
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.10)'
   },
   coin: {
     width: 25,

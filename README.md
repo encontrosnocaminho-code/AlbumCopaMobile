@@ -19,6 +19,29 @@ Instale as dependências:
 npm install
 ```
 
+## Configurar Supabase
+
+Crie um projeto no Supabase e copie o arquivo de exemplo:
+
+```bash
+copy .env.example .env
+```
+
+Preencha no `.env`:
+
+```bash
+EXPO_PUBLIC_SUPABASE_URL=https://SEU-PROJETO.supabase.co
+EXPO_PUBLIC_SUPABASE_ANON_KEY=SUA_CHAVE_ANON_PUBLICA
+```
+
+No painel do Supabase, abra o SQL Editor e execute o script:
+
+```bash
+docs/supabase-auth.sql
+```
+
+Esse script cria a tabela `profiles` com RLS para cada usuario acessar apenas o proprio perfil.
+
 Rode em desenvolvimento:
 
 ```bash
